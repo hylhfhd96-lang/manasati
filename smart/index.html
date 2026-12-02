@@ -187,20 +187,15 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.7}
 </head>
 <body>
 <script>
-/* اتصال المنصة بسجل البيانات (جدول Google) في الخلفية */
+/* اتصال المنصة بسجل البيانات (جدول Google) مباشرة */
 (function(){
-  var EXEC="https://script.google.com/macros/s/AKfycbxPDnHNX7f0QQWpZlmTcJmyJIOMLdRQDMNaL4eabTHiPo4G-i-Qt55plzu2rripeMY/exec?bridge=1",src=null,q=[],cb={},n=0;
-  var f=document.createElement("iframe");f.src=EXEC;f.title="";f.setAttribute("aria-hidden","true");
-  f.style.cssText="position:fixed;width:1px;height:1px;opacity:0;border:0;left:-10px;top:-10px;pointer-events:none";
-  (document.body||document.documentElement).appendChild(f);
-  addEventListener("message",function(e){
-    var host="";try{host=new URL(e.origin).hostname}catch(x){}
-    if(!/\.googleusercontent\.com$/.test(host))return;
-    var d=e.data||{};
-    if(d.type==="bridge-ready"){src=e.source;q.forEach(function(m){src.postMessage(m,"*")});q=[];return}
-    if(d.id&&cb[d.id]){var c=cb[d.id];delete cb[d.id];if(d.ok){c.s&&c.s(d.r)}else{c.f&&c.f(new Error(d.err))}}
-  });
-  function call(fn,args,s,fl){var id=String(++n);cb[id]={s:s,f:fl};var m={id:id,fn:fn,args:args};if(src)src.postMessage(m,"*");else q.push(m)}
+  var API="https://script.google.com/macros/s/AKfycbxPDnHNX7f0QQWpZlmTcJmyJIOMLdRQDMNaL4eabTHiPo4G-i-Qt55plzu2rripeMY/exec";
+  function call(fn,args,s,fl){
+    var req=fn==="getAll"?fetch(API+"?api=getAll&_="+Date.now(),{redirect:"follow"})
+      :fetch(API,{method:"POST",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args})});
+    req.then(function(r){return r.json()}).then(function(d){if(d&&d.ok){s&&s(d.r)}else{fl&&fl(new Error(d&&d.err||"err"))}})
+      .catch(function(e){fl&&fl(e)});
+  }
   function runner(){var s=null,fl=null,o={
     withSuccessHandler:function(x){s=x;return o},withFailureHandler:function(x){fl=x;return o},
     getAll:function(){call("getAll",[],s,fl)},addRow:function(a,b){call("addRow",[a,b],s,fl)},sendReportNow:function(c){call("sendReportNow",[c],s,fl)}};return o}
