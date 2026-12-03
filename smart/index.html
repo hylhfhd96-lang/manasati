@@ -189,7 +189,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.7}
 <script>
 /* اتصال المنصة بسجل البيانات (جدول Google) مباشرة */
 (function(){
-  var API="https://script.google.com/macros/s/AKfycbxPDnHNX7f0QQWpZlmTcJmyJIOMLdRQDMNaL4eabTHiPo4G-i-Qt55plzu2rripeMY/exec";
+  var API="https://script.google.com/macros/s/AKfycbyyR7Y-la5VDhB3m-zdr4m_ZIxKuZonJIbXqDRe2x7Nabffvp31CJomW2ZyWatsHzW3/exec";
   function call(fn,args,s,fl){
     var req=fn==="getAll"?fetch(API+"?api=getAll&_="+Date.now(),{redirect:"follow"})
       :fetch(API,{method:"POST",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args})});
