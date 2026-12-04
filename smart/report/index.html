@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير منجز منصتي الذكية</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقرير منجز منصتي الذكية</title>
 <style>
 @font-face{font-family:T;src:url(tajawal-arabic-400-normal.woff2);font-weight:400;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:T;src:url(tajawal-arabic-700-normal.woff2);font-weight:700;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
@@ -7,37 +8,43 @@
 @font-face{font-family:T;src:url(tajawal-latin-400-normal.woff2);font-weight:400}
 @font-face{font-family:T;src:url(tajawal-latin-700-normal.woff2);font-weight:700}
 @font-face{font-family:T;src:url(tajawal-latin-800-normal.woff2);font-weight:800}
-:root{--navy:#1B2A6B;--blue:#2F5BD8;--orange:#F5A01A;--pink:#E8458B;--purple:#8A55E8;--green:#12A27C;--line:#D6E0F7;--muted:#5B6A99;--sky:#F3F7FF}
+:root{--navy:#0E3A52;--blue:#1C7CA6;--orange:#D99A2B;--pink:#2B9CC4;--purple:#1F5E7C;--green:#2A9D96;--line:#CFE2EA;--muted:#4F6F80;--sky:#EEF6F9;--gold:#C9A227}
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 html,body{margin:0;font-family:T,sans-serif;color:var(--navy);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.page{width:210mm;height:297mm;position:relative;overflow:hidden;padding:14mm 15mm 18mm;page-break-after:always;background:#fff}
-.page::before{content:"";position:absolute;inset:0 0 auto 0;height:4mm;background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue),var(--green),var(--orange))}
-.foot{position:absolute;bottom:7mm;left:15mm;right:15mm;display:flex;justify-content:space-between;font-size:8.5pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2mm}
-h2{font-size:15pt;font-weight:800;margin:6mm 0 2.5mm;display:flex;align-items:center;gap:2.5mm}
+/* ===== الصفحة والإطار ===== */
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff url(bg.jpg) center/100% 100% no-repeat;page-break-after:always}
+.page .frame{display:none;position:absolute;inset:7mm;border-radius:6mm;border:1.6mm solid transparent;
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--pink),var(--purple),var(--blue),var(--green),var(--orange)) border-box;pointer-events:none}
+.page .frame::after{content:"";position:absolute;inset:1.8mm;border:.35mm solid var(--gold);border-radius:4.5mm;opacity:.75}
+.page .orn{display:none;position:absolute;width:13mm;height:13mm;z-index:2}
+.page .orn.tl{top:4.5mm;left:4.5mm}.page .orn.tr{top:4.5mm;right:4.5mm;transform:scaleX(-1)}
+.page .orn.bl{bottom:4.5mm;left:4.5mm;transform:scaleY(-1)}.page .orn.br{bottom:4.5mm;right:4.5mm;transform:scale(-1,-1)}
+.page .run{position:absolute;top:47mm;left:16mm;right:16mm;display:flex;justify-content:space-between;align-items:center;border-bottom:.3mm solid var(--line);padding-bottom:1.8mm;z-index:1}
+.page .run img{display:none}.page .run{justify-content:flex-start;border-bottom-color:var(--line)}.page .run span{font-size:9pt;font-weight:800;color:var(--muted)}
+.page .body{position:absolute;top:57mm;bottom:72mm;left:16mm;right:16mm;z-index:1}
+.page .card{position:absolute;top:44mm;bottom:68mm;left:11mm;right:11mm;background:rgba(255,255,255,.9);border-radius:5mm;box-shadow:0 1mm 4mm rgba(14,58,82,.08)}
+.page .foot{position:absolute;bottom:9mm;left:20mm;right:14mm;display:flex;justify-content:space-between;align-items:center;font-size:9pt;color:#fff;font-weight:700;z-index:1}
+.page .foot b{display:inline-grid;place-items:center;min-width:9mm;height:9mm;border-radius:50%;background:#fff;color:var(--navy);font-size:10pt}
+/* ===== عناصر المحتوى ===== */
+h2{font-size:15pt;font-weight:800;margin:5mm 0 2.5mm;display:flex;align-items:center;gap:2.5mm}
+.body>h2:first-child{margin-top:0}
 h2::before{content:"";width:2.2mm;height:6mm;border-radius:2mm;background:var(--c,var(--blue))}
-p,li{font-size:11.2pt;line-height:1.85;margin:0}
+p,li{font-size:11pt;line-height:1.85;margin:0}
 ul{margin:0;padding:0 5mm 0 0}
-.hdr{display:flex;justify-content:space-between;align-items:center;margin-top:3mm}
-.hdr img.moe{height:15mm}.hdr img.nafs{height:19mm}
-.cover{display:flex;align-items:center;gap:6mm;margin:3mm 0 2mm}
-.cover img{width:50mm;border-radius:5mm}
-.cover h1{font-size:23pt;font-weight:800;margin:0 0 1.5mm;line-height:1.3}
-.cover .sub{font-size:12pt;color:var(--muted);font-weight:700}
-.cover .tag{display:inline-block;margin-top:3mm;background:var(--sky);border:1px solid var(--line);border-radius:3mm;padding:1.2mm 3.5mm;font-size:10pt;font-weight:700}
-table.info{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:4mm;overflow:hidden;font-size:10.5pt}
-table.info td{padding:2.2mm 3.5mm;border-bottom:1px solid var(--line)}
-table.info tr:last-child td{border-bottom:0}
-table.info td.k{background:var(--sky);font-weight:800;width:28mm}
 .box{background:var(--sky);border:1px solid var(--line);border-radius:4mm;padding:3.5mm 4.5mm}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+table.info{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:4mm;overflow:hidden;font-size:10.5pt}
+table.info td{padding:2.3mm 3.5mm;border-bottom:1px solid var(--line)}
+table.info tr:last-child td{border-bottom:0}
+table.info td.k{background:var(--sky);font-weight:800;width:30mm}
 .tests{display:grid;grid-template-columns:1fr 1fr;gap:1.8mm 4mm;font-size:10.2pt}
 .tests div{display:flex;gap:2mm;align-items:center;background:var(--sky);border-radius:2.5mm;padding:1.4mm 2.5mm;font-weight:700}
 .tests b{display:inline-grid;place-items:center;min-width:6.5mm;height:6.5mm;border-radius:50%;background:var(--blue);color:#fff;font-size:9.5pt}
 .feat{border:1px solid var(--line);border-radius:4mm;padding:3mm 3.5mm;border-top:1.6mm solid var(--c)}
 .feat h3{margin:0 0 1mm;font-size:11.5pt;font-weight:800}
 .feat p{font-size:10pt;line-height:1.65}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
 .kpi{border-radius:4mm;padding:3.5mm 2mm;text-align:center;color:#fff;background:var(--c)}
 .kpi b{display:block;font-size:22pt;font-weight:800;line-height:1.1}
 .kpi span{font-size:9.8pt;font-weight:700}
@@ -46,53 +53,84 @@ table.list th{background:var(--navy);color:#fff;padding:2.2mm;font-weight:800}
 table.list td{padding:2.2mm;border-bottom:1px solid var(--line);text-align:center}
 table.list tr:nth-child(even) td{background:var(--sky)}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;align-items:start}
-.shots figure{margin:0;text-align:center}
-.shots img{width:100%;height:92mm;object-fit:cover;object-position:top;border-radius:4mm;border:1px solid var(--line);box-shadow:0 1.5mm 4mm rgba(27,42,107,.1)}
+figure{margin:0;text-align:center}
+.shots img{width:100%;height:66mm;object-fit:cover;object-position:top;border-radius:4mm;border:1px solid var(--line)}
 figcaption{font-size:9.5pt;color:var(--muted);font-weight:700;margin-top:1.5mm}
 .tl{position:relative;padding-right:7mm}
 .tl::before{content:"";position:absolute;right:2.2mm;top:2mm;bottom:2mm;width:.8mm;background:var(--line)}
-.tl div{position:relative;margin-bottom:2.2mm;font-size:10.3pt;line-height:1.6}
+.tl div{position:relative;margin-bottom:2.2mm;font-size:10.5pt;line-height:1.65}
 .tl div::before{content:"";position:absolute;right:-6.3mm;top:1.6mm;width:3.4mm;height:3.4mm;border-radius:50%;background:var(--c);border:.8mm solid #fff;box-shadow:0 0 0 .3mm var(--c)}
 .tl b{color:var(--c)}
 .note{font-size:9.6pt;color:var(--muted);margin-top:2mm;line-height:1.6}
-.sign{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;text-align:center;margin-top:8mm;font-size:10.5pt}
-.sign b{display:block;font-weight:800;margin-bottom:1mm}
-.sign i{display:block;border-bottom:1px dashed var(--muted);height:11mm;margin-top:2mm}
+.empty{color:var(--muted);font-size:10.5pt;background:var(--sky);border-radius:3mm;padding:3mm;text-align:center}
+.q{background:var(--sky);border-right:1.2mm solid var(--c,var(--pink));border-radius:2.5mm;padding:2mm 3mm;margin-bottom:2mm;font-size:10.3pt;line-height:1.7}
+.q b{font-weight:800}
 .qrrow{display:flex;gap:5mm;align-items:center}
 .qrrow img{width:30mm;height:30mm;border:1px solid var(--line);border-radius:3mm;padding:2mm;background:#fff}
-.page.flow{height:auto;min-height:297mm;overflow:visible}
-.tools{position:sticky;top:0;z-index:9;display:flex;gap:3mm;align-items:center;justify-content:center;padding:3mm;background:#1B2A6B;color:#fff;font-size:11pt}
+.sign{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;text-align:center;font-size:10.5pt}
+.sign b{display:block;font-weight:800;margin-bottom:1mm}
+.sign i{display:block;border-bottom:1px dashed var(--muted);height:12mm;margin-top:2mm}
+/* ===== الغلاف ===== */
+.cov{position:absolute;inset:16mm 16mm 62mm;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:1}
+.cov .logos{width:100%;display:flex;justify-content:space-between;align-items:center}
+.cov .logos{justify-content:center;padding-right:30mm}.cov .logos img.m{display:none}.cov .logos img.n{height:20mm}
+.cov .kicker{margin-top:10mm;font-size:13pt;font-weight:800;color:var(--muted);letter-spacing:.3mm}
+.cov h1{font-size:34pt;font-weight:800;margin:1mm 0 0;line-height:1.25}
+.cov h1 span{background:linear-gradient(90deg,#1C7CA6,#0E3A52);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cov .hero{width:78mm;margin:3mm 0 2mm;border-radius:8mm;box-shadow:0 3mm 9mm rgba(27,42,107,.18)}
+.cov .slogan{font-size:12pt;font-weight:700;color:var(--muted);margin-bottom:4mm}
+.cov .cinfo{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:2.5mm;font-size:11pt}
+.cov .cinfo div{background:var(--sky);border:1px solid var(--line);border-radius:3.5mm;padding:2.6mm 3mm}
+.cov .cinfo b{display:block;font-size:9pt;color:var(--orange);font-weight:800}
+.cov .date{margin-top:4mm;font-size:10.5pt;font-weight:700;color:var(--muted)}
+.ribbon{display:inline-block;background:linear-gradient(90deg,#0E3A52,#1C7CA6);color:#fff;font-weight:800;font-size:11pt;border-radius:10mm;padding:1.6mm 6mm;margin-top:3mm}
+/* ===== الشكر ===== */
+.thanks{text-align:center}
+.thanks .big{font-size:30pt;font-weight:800;margin:10mm 0 2mm}
+.thanks .big span{color:var(--gold)}
+.thanks .verse{font-size:12.5pt;font-weight:700;color:var(--muted);margin-bottom:9mm}
+.thanks p{font-size:12pt;line-height:2.1;text-align:justify}
+.thanks .who{display:grid;grid-template-columns:repeat(2,1fr);gap:4mm;margin-top:9mm}
+.thanks .who div{border:1px solid var(--line);border-radius:4mm;padding:4mm;background:var(--sky);border-top:1.6mm solid var(--c)}
+.thanks .who b{display:block;font-size:12pt;font-weight:800}
+.thanks .who span{font-size:10pt;color:var(--muted);font-weight:700}
+/* ===== الفهرس ===== */
+.toc{list-style:none;padding:0;margin:3mm 0 0;columns:2;column-gap:8mm}.toc li{break-inside:avoid}
+.toc li{display:flex;align-items:baseline;gap:2mm;padding:1.9mm 0;font-size:10.6pt;font-weight:700;border-bottom:.3mm dashed var(--line)}
+.toc li i{font-style:normal;display:inline-grid;place-items:center;min-width:7mm;height:7mm;border-radius:50%;background:var(--c,var(--blue));color:#fff;font-size:10pt}
+.toc li .dots{flex:1;border-bottom:.4mm dotted var(--muted);transform:translateY(-1.5mm)}
+.toc li b{min-width:9mm;text-align:center;color:var(--navy);font-weight:800}
+/* ===== الأدوات ===== */
+.tools{position:sticky;top:0;z-index:9;display:flex;gap:3mm;align-items:center;justify-content:center;padding:3mm;background:#1B2A6B;color:#fff;font-size:11pt;flex-wrap:wrap}
 .tools button{font:inherit;font-weight:800;border:0;border-radius:3mm;padding:2.5mm 5mm;background:#F5A01A;color:#1B2A6B;cursor:pointer}
-.empty{color:var(--muted);font-size:10.5pt;background:var(--sky);border-radius:3mm;padding:3mm;text-align:center}
-.q{background:var(--sky);border-right:1.2mm solid var(--c,var(--pink));border-radius:2.5mm;padding:2mm 3mm;margin-bottom:2mm;font-size:10.3pt;line-height:1.7;break-inside:avoid}
-.q b{font-weight:800}
-table.list tr{break-inside:avoid}
+#src{position:absolute;visibility:hidden;left:-9999px;top:0;width:174mm}
 @media screen{body{background:#E9EEF8}.page{margin:6mm auto;box-shadow:0 2mm 8mm rgba(27,42,107,.15)}}
-@media print{.tools{display:none}}
+@media print{.tools{display:none}#book .page:last-child{page-break-after:auto}}
 </style></head><body>
 <div class="tools"><span id="upd">جارٍ تحميل البيانات…</span><button onclick="print()">🖨️ حفظ PDF / طباعة</button></div>
 
-<!-- ===== الصفحة 1 ===== -->
-<section class="page">
-  <div class="hdr"><img class="moe" src="moe.png" alt=""><img class="nafs" src="nafs.png" alt=""></div>
-  <div class="cover">
-    <img src="title.png" alt="منصتي الذكية">
-    <div>
-      <h1>تقرير منجز: منصتي الذكية لاختبارات نافس التعليمية</h1>
-      <div class="sub">منصة تفاعلية لتعزيز مهارات مادة الرياضيات وفق معايير نافس</div>
-      <span class="tag">الصف الثالث المتوسط • العام الدراسي 1448هـ</span>
-    </div>
-  </div>
+<!-- زخرفة الزوايا -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="orn" viewBox="0 0 52 52"><path d="M4 48V18C4 10 10 4 18 4h30" fill="none" stroke="#C9A227" stroke-width="2.4"/><path d="M10 48V22c0-7 5-12 12-12h26" fill="none" stroke="#2F5BD8" stroke-width="1.4" opacity=".7"/><circle cx="18" cy="18" r="4.2" fill="#F5A01A"/><path d="M18 9.5l1.6 5 5 1.6-5 1.6-1.6 5-1.6-5-5-1.6 5-1.6z" fill="#fff" opacity=".9"/></symbol>
+</defs></svg>
+
+<div id="book"></div>
+
+<!-- ===== مصدر المحتوى (يُوزَّع تلقائيًا على صفحات بإطار) ===== -->
+<div id="src">
+  <h2 data-toc="مقدمة" style="--c:var(--blue)">مقدمة</h2>
+  <div class="box"><p>تسعى المتوسطة 84 إلى رفع مستوى تحصيل طالباتها في الاختبارات الوطنية (نافس)، ومن هذا المنطلق جاءت مبادرة «منصتي الذكية» لتقدّم لطالبات الصف الثالث المتوسط بيئة تدريب إلكترونية تفاعلية في مادة الرياضيات، تجمع بين الاختبارات المتدرجة والتغذية الراجعة الفورية والتعلم باللعب، وتمنح المعلمة أدوات دقيقة لمتابعة أداء كل طالبة وقياس أثر التدريب. ويستعرض هذا التقرير فكرة المبادرة وأهدافها ومكوناتها وآلية تنفيذها، ونتائجها التي تُقرأ مباشرة من سجل بيانات المنصة.</p></div>
+
+  <h2 data-toc="بيانات المبادرة" style="--c:var(--purple)">بيانات المبادرة</h2>
   <table class="info">
     <tr><td class="k">اسم المبادرة</td><td>منصتي الذكية لاختبارات نافس التعليمية</td><td class="k">المادة</td><td>الرياضيات</td></tr>
     <tr><td class="k">الفئة المستهدفة</td><td>طالبات الصف الثالث المتوسط</td><td class="k">المدرسة</td><td>المتوسطة 84</td></tr>
     <tr><td class="k">إعداد المعلمة</td><td>مريم عثمان الصعب</td><td class="k">التنفيذ</td><td>قسم الرياضيات</td></tr>
-    <tr><td class="k">مديرة المدرسة</td><td>سماح الحربي</td><td class="k">تاريخ التقرير</td><td id="rDate">—</td></tr>
+    <tr><td class="k">مديرة المدرسة</td><td>سماح الحربي</td><td class="k">تاريخ التقرير</td><td class="rDate">—</td></tr>
   </table>
 
-  <h2>الهدف العام</h2>
+  <h2 data-toc="الهدف العام والأهداف التفصيلية" style="--c:var(--green)">الهدف العام</h2>
   <div class="box"><p>رفع مستوى تحصيل الطالبات في مهارات الرياضيات المستهدفة في اختبارات نافس الوطنية، من خلال بيئة تدريب إلكترونية تفاعلية ومحفّزة تتيح التقويم الفوري، ومتابعة التقدم، وتكريم المتميزات.</p></div>
-
   <h2 style="--c:var(--pink)">الأهداف التفصيلية</h2>
   <ul>
     <li>تدريب الطالبات على نواتج التعلم المستهدفة في نافس عبر 11 اختبارًا متدرجًا.</li>
@@ -102,18 +140,14 @@ table.list tr{break-inside:avoid}
     <li>إشراك أولياء الأمور في المتابعة، وجمع آرائهم وملاحظاتهم.</li>
   </ul>
 
-  <h2 style="--c:var(--orange)">مبررات المبادرة</h2>
+  <h2 data-toc="مبررات المبادرة" style="--c:var(--orange)">مبررات المبادرة</h2>
   <ul>
     <li>أهمية اختبارات نافس الوطنية في قياس مستوى التحصيل، والحاجة إلى تدريب منظم على مجالاتها.</li>
     <li>حاجة الطالبات إلى تدريب متكرر بتغذية راجعة فورية يصعب توفيرها ورقيًا داخل الحصة.</li>
     <li>توظيف التقنية والتعلم باللعب لزيادة دافعية الطالبات، وتمكين المعلمة من متابعة دقيقة لكل طالبة.</li>
   </ul>
-  <div class="foot"><span>تقرير منجز منصتي الذكية — المتوسطة 84</span><span></span></div>
-</section>
 
-<!-- ===== الصفحة 2 ===== -->
-<section class="page">
-  <h2 style="--c:var(--green)">محتوى المنصة: 11 اختبارًا وفق مجالات نافس</h2>
+  <h2 data-toc="محتوى المنصة" data-break style="--c:var(--green)">محتوى المنصة: 11 اختبارًا وفق مجالات نافس</h2>
   <p style="margin-bottom:2.5mm">في كل اختبار 10 أسئلة اختيار من متعدد تُسحب عشوائيًا من بنك من 20 سؤالًا، فتختلف الأسئلة وترتيب الخيارات في كل محاولة.</p>
   <div class="tests">
     <div><b>1</b>الأعداد ومجموعاتها</div><div><b>2</b>القوى والعمليات على الأعداد</div>
@@ -123,23 +157,23 @@ table.list tr{break-inside:avoid}
     <div><b>9</b>الأشكال الهندسية والمثلثات</div><div><b>10</b>الإحداثيات والتحويلات والقياس</div>
     <div><b>11</b>الإحصاء والاحتمالات</div>
   </div>
-  <h2>مكونات المنصة</h2>
+
+  <h2 data-toc="مكونات المنصة" style="--c:var(--blue)">مكونات المنصة</h2>
   <div class="grid2">
     <div class="feat" style="--c:var(--pink)"><h3>👧 دخول الطالبة</h3><p>بالاسم والفصل، وأداء الاختبارات، ومراجعة الإجابات، وظهور شهادة الإنجاز باسمها فورًا عند تحقيق 6 من 10 فأكثر.</p></div>
-    <div class="feat" style="--c:var(--purple)"><h3>👩‍🏫 دخول المعلمة</h3><p>برمز خاص: إحصائيات شاملة، وقائمة الحاصلات على الشهادة، وجدول تفصيلي بأعلى نسبة لكل طالبة في كل اختبار، وسجل المحاولات والبحث بالاسم.</p></div>
+    <div class="feat" style="--c:var(--purple)"><h3>👩‍🏫 دخول المعلمة</h3><p>برمز خاص: إحصائيات شاملة، وقائمة الحاصلات على الشهادة، وجدول تفصيلي بأعلى نسبة لكل طالبة في كل اختبار، وسجل المحاولات.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:3.5mm">
     <div class="feat" style="--c:var(--blue)"><h3>👋 دخول الزائر</h3><p>لأولياء الأمور والزوار لتصفح المنصة، ومشاركة آرائهم وتقييمهم بالنجوم وتعليقاتهم.</p></div>
     <div class="feat" style="--c:var(--green)"><h3>📈 قياس الأثر</h3><p>مقارنة نتيجة المحاولة الأولى بالأخيرة لكل طالبة في الاختبار نفسه، لقياس مدى التحسن في كل مهارة.</p></div>
-    <div class="feat" style="--c:var(--orange)"><h3>🔺 لعبة تحدي الأشكال الرياضية</h3><p>لعبة تعليمية من 11 مرحلة × 3 مستويات (مبتدئ، متوسط، بطلة)، لكل سؤال شكل هندسي مختلف، بنقاط ونجوم وقلوب وتشجيع صوتي.</p></div>
-    <div class="feat" style="--c:var(--navy)"><h3>✉️ تقارير البريد الإلكتروني</h3><p>إشعار كل ساعة بالنشاط الجديد (دخول، نتائج، تعليقات)، وتقرير شامل يومي الساعة 8 مساءً، مع إمكانية الإرسال الفوري من لوحة المعلمة.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:3.5mm">
+    <div class="feat" style="--c:var(--orange)"><h3>🔺 لعبة تحدي الأشكال الرياضية</h3><p>لعبة تعليمية من 11 مرحلة × 3 مستويات (مبتدئ، متوسط، بطلة)، لكل سؤال شكل هندسي مختلف، بنقاط ونجوم وتشجيع صوتي.</p></div>
+    <div class="feat" style="--c:var(--navy)"><h3>✉️ تقارير البريد الإلكتروني</h3><p>إشعار كل ساعة بالنشاط الجديد، وتقرير شامل يومي الساعة 8 مساءً، مع الإرسال الفوري من لوحة المعلمة.</p></div>
   </div>
   <p class="note">جميع البيانات (الدخول، النتائج، الشهادات، التعليقات، الآراء) تُحفظ بشكل دائم في سجل المنصة ولا تُحذف.</p>
 
-  <div class="foot"><span>تقرير منجز منصتي الذكية — المتوسطة 84</span><span></span></div>
-</section>
-
-<!-- ===== صفحة التنفيذ ===== -->
-<section class="page">
-  <h2 style="--c:var(--purple)">آلية التنفيذ</h2>
+  <h2 data-toc="آلية التنفيذ" style="--c:var(--purple)">آلية التنفيذ</h2>
   <ul>
     <li>نشر رابط المنصة المستقل وباركود الدخول التفاعلي للطالبات وأولياء الأمور.</li>
     <li>تخصيص اختبار أسبوعيًا وفق ترتيب نواتج التعلم، مع إتاحة الإعادة للتحسين.</li>
@@ -147,15 +181,15 @@ table.list tr{break-inside:avoid}
     <li>تكريم المتميزات بشهادة الإنجاز الإلكترونية، ونشرها عبر قنوات المدرسة.</li>
   </ul>
 
-  <h2 style="--c:var(--orange)">مراحل تطوير المنصة</h2>
+  <h2 data-toc="مراحل تطوير المنصة" style="--c:var(--orange)">مراحل تطوير المنصة</h2>
   <div class="tl">
     <div style="--c:var(--blue)"><b>أكتوبر 2026:</b> إطلاق المنصة بالاختبارات الـ 11 وشهادة الإنجاز وأدوار الدخول الثلاثة، وإعداد التقرير الأول والإعلان المتحرك.</div>
     <div style="--c:var(--purple)"><b>نوفمبر 2026:</b> ربط المنصة بسجل بيانات دائم وبالبريد الإلكتروني للتقارير اليومية.</div>
     <div style="--c:var(--pink)"><b>ديسمبر 2026:</b> إضافة لعبة «تحدي الأشكال الرياضية» داخل المنصة، ونقلها إلى رابط مستقل بباركود تفاعلي وملصق للطباعة.</div>
-    <div style="--c:var(--green)"><b>ديسمبر 2026:</b> ظهور الشهادة فورًا بعد الاجتياز، وقائمة الحاصلات على الشهادة في لوحة المعلمة، وإشعارات البريد على مدار اليوم.</div>
+    <div style="--c:var(--green)"><b>ديسمبر 2026:</b> ظهور الشهادة فورًا بعد الاجتياز، وقائمة الحاصلات على الشهادة في لوحة المعلمة، وإشعارات البريد على مدار اليوم، وتقرير منجز يتحدث تلقائيًا.</div>
   </div>
 
-  <h2 style="--c:var(--blue)">روابط المنصة</h2>
+  <h2 data-toc="روابط المنصة وباركود الدخول" data-break style="--c:var(--blue)">روابط المنصة وباركود الدخول</h2>
   <div class="qrrow">
     <img src="qr_page.png" alt="">
     <div>
@@ -164,67 +198,58 @@ table.list tr{break-inside:avoid}
       <p><b>اللعبة:</b> <span dir="ltr">hylhfhd96-lang.github.io/manasati/smart/?game=1</span></p>
     </div>
   </div>
-  <h2 style="--c:var(--pink)">ملصق الدخول وصفحة الباركود التفاعلية</h2>
-  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:5mm;align-items:start">
-    <figure style="margin:0;text-align:center"><img src="poster.jpg" style="width:100%;height:100mm;object-fit:contain;border:1px solid var(--line);border-radius:4mm"><figcaption>ملصق الباركود للطباعة (PDF تفاعلي)</figcaption></figure>
-    <figure style="margin:0;text-align:center"><img src="qrpage.jpg" style="width:100%;height:100mm;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:4mm"><figcaption>صفحة الباركود التفاعلية على الجوال</figcaption></figure>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:5mm;align-items:start;margin-top:4mm">
+    <figure><img src="poster.jpg" style="width:100%;height:112mm;object-fit:contain;border:1px solid var(--line);border-radius:4mm"><figcaption>ملصق الباركود للطباعة (PDF تفاعلي)</figcaption></figure>
+    <figure><img src="qrpage.jpg" style="width:100%;height:112mm;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:4mm"><figcaption>صفحة الباركود التفاعلية على الجوال</figcaption></figure>
   </div>
-  <div class="foot"><span>تقرير منجز منصتي الذكية — المتوسطة 84</span><span></span></div>
-</section>
 
-<!-- ===== النتائج (تُحدَّث تلقائيًا من المنصة) ===== -->
-<section class="page flow">
-  <h2 style="--c:var(--green)">النتائج حتى تاريخ التقرير</h2>
+  <h2 data-toc="النتائج حتى تاريخ التقرير" data-break style="--c:var(--green)">النتائج حتى تاريخ التقرير</h2>
   <div class="kpis" id="kpis"><div class="kpi" style="--c:var(--muted)"><b>…</b><span>جارٍ التحميل</span></div></div>
-  <p class="note" id="srcNote">الأرقام تُقرأ مباشرة من سجل بيانات المنصة، وتُستبعد محاولات التجربة والإعداد.</p>
-  <h2 style="--c:var(--orange)">🏅 الطالبات الحاصلات على شهادة الإنجاز</h2>
+  <p class="note">الأرقام تُقرأ مباشرة من سجل بيانات المنصة، وتُستبعد محاولات التجربة والإعداد.</p>
+  <h2 data-toc="الطالبات الحاصلات على شهادة الإنجاز" style="--c:var(--orange)">🏅 الطالبات الحاصلات على شهادة الإنجاز</h2>
   <div id="certs"></div>
-  <h2 style="--c:var(--blue)">أداء الطالبات في كل اختبار</h2>
+  <h2 data-toc="أداء الطالبات في كل اختبار" style="--c:var(--blue)">أداء الطالبات في كل اختبار</h2>
   <div id="perTest"></div>
-  <h2 style="--c:var(--purple)">قياس الأثر</h2>
+  <h2 data-toc="قياس الأثر" style="--c:var(--purple)">قياس الأثر</h2>
   <div id="impact"></div>
-  <h2 style="--c:var(--pink)">آراء أولياء الأمور وتعليقات المنصة</h2>
+  <h2 data-toc="آراء أولياء الأمور والتعليقات" style="--c:var(--pink)">آراء أولياء الأمور وتعليقات المنصة</h2>
   <div id="voices"></div>
-</section>
 
-<section class="page">
-  <h2 style="--c:var(--pink)">نموذج من شهادات الطالبات</h2>
-  <img src="cert.jpg" style="width:92%;display:block;margin:0 auto;border-radius:4mm;border:1px solid var(--line)" alt="">
-  <h2 style="--c:var(--purple)">مؤشرات قياس النجاح</h2>
+  <h2 data-toc="نموذج من شهادات الطالبات" data-break style="--c:var(--pink)">نموذج من شهادات الطالبات</h2>
+  <img src="cert.jpg" style="width:100%;aspect-ratio:1536/1024;display:block;border-radius:4mm;border:1px solid var(--line)" alt="">
+  <h2 data-toc="مؤشرات قياس النجاح" style="--c:var(--purple)">مؤشرات قياس النجاح</h2>
   <ul>
     <li>نسبة الطالبات المستفيدات من المنصة إلى عدد طالبات الصف الثالث المتوسط.</li>
     <li>متوسط درجات الطالبات في كل اختبار، ونسبة الحاصلات على شهادة الإنجاز.</li>
     <li>نسبة التحسن بين المحاولة الأولى والأخيرة (قياس الأثر).</li>
     <li>متوسط تقييم أولياء الأمور للمنصة.</li>
   </ul>
-  <div class="foot"><span>تقرير منجز منصتي الذكية — المتوسطة 84</span><span></span></div>
-</section>
 
-<!-- ===== الصفحة 4 ===== -->
-<section class="page">
-  <h2>شواهد من المنصة</h2>
+  <h2 data-toc="شواهد من المنصة" data-break style="--c:var(--blue)">شواهد من المنصة</h2>
   <div class="shots">
     <figure><img src="s_login.jpg" alt=""><figcaption>الصفحة الرئيسية وأدوار الدخول</figcaption></figure>
     <figure><img src="s_home.jpg" alt=""><figcaption>محتوى المنصة والاختبارات الـ 11</figcaption></figure>
-    <figure><img src="s_certs.png" style="object-fit:contain;background:#F3F7FF" alt=""><figcaption>قائمة الحاصلات على الشهادة في لوحة المعلمة</figcaption></figure>
+    <figure><img src="s_certs.png" style="object-fit:contain;background:#F3F7FF" alt=""><figcaption>قائمة الحاصلات على الشهادة</figcaption></figure>
   </div>
-  <figure style="margin:5mm 0 0;text-align:center"><img src="game.jpg" style="width:100%;border-radius:4mm;border:1px solid var(--line)" alt=""><figcaption>لعبة تحدي الأشكال الرياضية: لكل سؤال شكل هندسي مختلف</figcaption></figure>
+  <figure style="margin-top:5mm"><img src="game.jpg" style="width:100%;aspect-ratio:1400/490;border-radius:4mm;border:1px solid var(--line)" alt=""><figcaption>لعبة تحدي الأشكال الرياضية: لكل سؤال شكل هندسي مختلف</figcaption></figure>
 
-  <h2 style="--c:var(--green)">التوصيات</h2>
+  <h2 data-toc="التوصيات" data-break style="--c:var(--green)">التوصيات</h2>
   <ul>
     <li>تعميم رابط المنصة وباركود الدخول على جميع فصول الصف الثالث المتوسط.</li>
     <li>تخصيص حصة أسبوعية في معمل الحاسب أو عبر الأجهزة اللوحية لأداء الاختبارات.</li>
     <li>متابعة الأثر شهريًا وبناء خطط علاجية للمهارات الأقل أداءً.</li>
     <li>تكريم الحاصلات على شهادة الإنجاز في الإذاعة المدرسية ونشر أسمائهن.</li>
   </ul>
-
+  <h2 data-toc="الخاتمة" style="--c:var(--orange)">الخاتمة</h2>
+  <div class="box"><p>تمثّل «منصتي الذكية» خطوة عملية نحو توظيف التقنية في تحسين نواتج التعلم، وقد أتاحت للطالبات تدريبًا ممتعًا ومستمرًا، وللمعلمة متابعة دقيقة مبنية على البيانات. ونتطلع إلى توسيع الاستفادة منها لتشمل جميع فصول الصف الثالث المتوسط، بما يسهم في تحقيق مستهدفات نافس ورؤية المملكة 2030 في جودة التعليم.</p></div>
+  <div style="height:12mm"></div>
   <div class="sign">
     <div><b>إعداد المعلمة</b>مريم عثمان الصعب<i></i></div>
     <div><b>رئيسة القسم</b>قسم الرياضيات<i></i></div>
     <div><b>مديرة المدرسة</b>سماح الحربي<i></i></div>
   </div>
-  <div class="foot"><span>تقرير منجز منصتي الذكية — المتوسطة 84</span><span></span></div>
-</section>
+</div>
+
 <script>
 const API="https://script.google.com/macros/s/AKfycby6pBJe5v3fM967OFDex4Oe2aT75yS-F0fNhMzlLs-EevQDq52dn9ZpMawR2ES3lMbi/exec";
 const TESTS=["الأعداد ومجموعاتها","القوى والعمليات على الأعداد","النسبة والتناسب والنسبة المئوية","المتتابعات والدوال الخطية","الدوال التربيعية","العبارات الجبرية وتحليلها","المعادلات الخطية والتربيعية","أنظمة المعادلات والمتباينات","الأشكال الهندسية والمثلثات","الإحداثيات والتحويلات والقياس","الإحصاء والاحتمالات"];
@@ -233,9 +258,54 @@ const isTest=n=>{n=String(n||"").trim().toLowerCase();return !n||EXCLUDE.include
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct=r=>Math.round(r.score/(r.total||10)*100);
 const $=id=>document.getElementById(id);
-function dates(){const d=new Date();let h="";try{h=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){}
+const ORN='<svg class="orn tl"><use href="#orn"/></svg><svg class="orn tr"><use href="#orn"/></svg><svg class="orn bl"><use href="#orn"/></svg><svg class="orn br"><use href="#orn"/></svg>';
+const COLORS=["--blue","--pink","--green","--orange","--purple","--navy"];
+let DATE="";
+function dates(){const d=new Date();let h="";try{h=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){}
  const g=new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn",{day:"numeric",month:"long",year:"numeric"}).format(d);return (h?h+" — ":"")+g+"م"}
+
+function newPage(cls){const p=document.createElement("section");p.className="page "+(cls||"");p.innerHTML='<div class="frame"></div>'+ORN;$("book").appendChild(p);return p}
+function contentPage(){const p=newPage();p.insertAdjacentHTML("beforeend",'<div class="card"></div><div class="run"><img src="moe.png" alt=""><span>تقرير منجز منصتي الذكية — المتوسطة 84</span><img src="nafs.png" alt=""></div><div class="body"></div><div class="foot"><span>منصتي الذكية لاختبارات نافس التعليمية</span><b class="pn"></b></div>');return p}
+
+function build(){
+ $("book").innerHTML="";
+ // الغلاف
+ const c=newPage("cover");
+ c.insertAdjacentHTML("beforeend",`<div class="cov"><div class="logos"><img class="m" src="moe.png" alt=""><img class="n" src="nafs.png" alt=""></div>
+  <div class="kicker">المتوسطة 84 • قسم الرياضيات</div><h1>تقرير <span>منجز</span></h1>
+  <img class="hero" src="title.png" alt="منصتي الذكية"><div class="slogan">منصة تفاعلية لتعزيز مهارات مادة الرياضيات وفق معايير نافس<br><span class="ribbon">الصف الثالث المتوسط • 1448هـ</span></div>
+  <div class="cinfo"><div><b>إعداد المعلمة</b>مريم عثمان الصعب</div><div><b>مديرة المدرسة</b>سماح الحربي</div><div><b>التنفيذ</b>قسم الرياضيات</div><div><b>المدرسة</b>المتوسطة 84</div></div>
+  <div class="date">${DATE}</div></div>`);
+ // الشكر والتقدير
+ const t=contentPage();t.querySelector(".body").innerHTML=`<div class="thanks"><div class="big">شكر <span>و</span>تقدير</div><div class="verse">﴿ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ﴾</div>
+  <p>الحمد لله الذي بنعمته تتم الصالحات، والصلاة والسلام على معلم البشرية الأول. يسرّنا أن نتقدم بخالص الشكر وعظيم الامتنان لكل من أسهم في نجاح مبادرة «منصتي الذكية»؛ فإلى قيادة المدرسة الداعمة التي آمنت بالفكرة وهيأت لها أسباب النجاح، وإلى زميلات قسم الرياضيات على تعاونهن الصادق، وإلى طالباتنا المتميزات اللاتي أقبلن على التعلم بشغف وحققن الإنجاز، وإلى أولياء الأمور الكرام على متابعتهم وتشجيعهم. سائلين الله أن يجعل هذا العمل خالصًا لوجهه، نافعًا لبناتنا، ورافدًا لتحقيق مستهدفات رؤية المملكة 2030.</p>
+  <div class="who"><div style="--c:var(--orange)"><b>الأستاذة سماح الحربي</b><span>مديرة المدرسة</span></div><div style="--c:var(--blue)"><b>قسم الرياضيات</b><span>التنفيذ والمتابعة</span></div>
+  <div style="--c:var(--pink)"><b>طالبات الصف الثالث المتوسط</b><span>شريكات الإنجاز</span></div><div style="--c:var(--green)"><b>أولياء الأمور الكرام</b><span>الدعم والمتابعة</span></div></div>
+  <p style="text-align:left;margin-top:10mm;font-weight:800">المعلمة: مريم عثمان الصعب</p></div>`;
+ // الفهرس
+ const ix=contentPage();ix.querySelector(".body").innerHTML='<h2 style="--c:var(--orange)">الفهرس</h2><ul class="toc" id="toc"></ul>';
+ // توزيع المحتوى على صفحات
+ const src=$("src");const kids=[...src.children].map(e=>e.cloneNode(true));
+ let page=contentPage(),body=page.querySelector(".body");
+ const fits=()=>body.scrollHeight<=body.clientHeight+1;
+ for(let i=0;i<kids.length;i++){
+  const el=kids[i];
+  if(el.hasAttribute("data-break")&&body.children.length){page=contentPage();body=page.querySelector(".body")}
+  body.appendChild(el);
+  let ok=fits();
+  if(ok&&el.tagName==="H2"&&kids[i+1]){body.appendChild(kids[i+1].cloneNode(true));ok=fits();body.lastChild.remove()}
+  if(!ok&&body.children.length>1){el.remove();page=contentPage();body=page.querySelector(".body");body.appendChild(el)}
+ }
+ // ترقيم الصفحات والفهرس
+ const pages=[...document.querySelectorAll("#book .page")];
+ pages.forEach((p,i)=>{const pn=p.querySelector(".pn");if(pn)pn.textContent=i+1});
+ let k=0;$("toc").innerHTML=pages.flatMap((p,i)=>[...p.querySelectorAll("h2[data-toc]")].map(h=>`<li style="--c:var(${COLORS[k++%COLORS.length]})"><i>${k}</i>${h.dataset.toc}<span class="dots"></span><b>${i+1}</b></li>`)).join("");
+ const tc=$("toc");tc.insertAdjacentHTML("afterbegin",`<li style="--c:var(--gold)"><i>✦</i>شكر وتقدير<span class="dots"></span><b>2</b></li>`);
+ document.querySelectorAll(".rDate").forEach(e=>e.textContent=DATE);
+}
+
 function render(d){
+ const $=id=>document.querySelector("#src #"+id);
  const L=d.logins.filter(x=>!isTest(x.name)),R=d.results.filter(x=>!isTest(x.name)),C=d.comments.filter(x=>!isTest(x.name)),O=d.opinions.filter(x=>!isTest(x.name));
  const scored=R.filter(r=>r.test>=0),manual=R.filter(r=>r.test<0);
  const holders={};scored.filter(r=>pct(r)>=60).forEach(r=>{(holders[r.name]=holders[r.name]||new Set()).add(r.test+1)});manual.forEach(r=>{holders[r.name]=holders[r.name]||new Set()});
@@ -245,7 +315,6 @@ function render(d){
  const certCount=scored.filter(r=>pct(r)>=60).length+manual.length;
  const avg=scored.length?Math.round(scored.reduce((s,r)=>s+pct(r),0)/scored.length):null;
  const k=[["شهادات إنجاز",certCount,"--orange"],["طالبة حاصلة على الشهادة",hn.length,"--pink"],["طالبة مستفيدة من المنصة",students.size,"--blue"],["محاولة اختبار",scored.length,"--green"],["متوسط الدرجات",avg==null?"—":avg+"%","--purple"],["زيارة لأولياء الأمور والزوار",visitors,"--navy"]];
- $("kpis").style.gridTemplateColumns="repeat(3,1fr)";
  $("kpis").innerHTML=k.map(x=>`<div class="kpi" style="--c:var(${x[2]})"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
  $("certs").innerHTML=hn.length?`<table class="list"><tr><th style="width:12mm">م</th><th>اسم الطالبة</th><th>الاختبارات المجتازة</th></tr>${hn.map((n,i)=>`<tr><td>${i+1}</td><td>${esc(n)}</td><td>${holders[n].size?[...holders[n]].sort((a,b)=>a-b).map(t=>"اختبار "+t).join("، "):"شهادة إنجاز"}</td></tr>`).join("")}</table>`:'<div class="empty">لا توجد شهادات بعد</div>';
  const rows=TESTS.map((t,i)=>{const a=scored.filter(r=>r.test===i);return a.length?`<tr><td>${i+1}</td><td>${t}</td><td>${new Set(a.map(r=>r.name)).size}</td><td>${a.length}</td><td>${Math.round(a.reduce((s,r)=>s+pct(r),0)/a.length)}%</td><td>${a.filter(r=>pct(r)>=60).length}</td></tr>`:""}).join("");
@@ -256,10 +325,13 @@ function render(d){
  else $("impact").innerHTML='<div class="empty">يُحسب الأثر تلقائيًا عندما تعيد الطالبة الاختبار نفسه، بمقارنة محاولتها الأولى بالأخيرة.</div>';
  const oa=O.length?(O.reduce((s,o)=>s+o.stars,0)/O.length).toFixed(1):null;
  $("voices").innerHTML=(O.length||C.length)?(oa?`<p style="margin-bottom:2mm"><b>متوسط تقييم المنصة:</b> ${oa} من 5 ⭐ (${O.length} تقييم)</p>`:"")+O.slice(-6).reverse().map(o=>`<div class="q"><b>${esc(o.name)}</b> ${"★".repeat(o.stars)}: ${esc(o.text)}</div>`).join("")+C.slice(-6).reverse().map(c=>`<div class="q" style="--c:var(--blue)"><b>${esc(c.name)}:</b> ${esc(c.text)}</div>`).join(""):'<div class="empty">ستظهر هنا آراء أولياء الأمور وتعليقات الطالبات تلقائيًا.</div>';
- $("rDate").textContent=dates();
- $("upd").textContent="✓ التقرير محدَّث تلقائيًا من المنصة — آخر تحديث "+new Date().toLocaleTimeString("ar-SA-u-nu-latn",{hour:"2-digit",minute:"2-digit"});
 }
-function load(){fetch(API+"?api=getAll&_="+Date.now()).then(r=>r.json()).then(d=>{if(d&&d.ok)render(d.r)}).catch(()=>{$("upd").textContent="تعذّر الاتصال بسجل المنصة، أعيدي المحاولة"})}
-load();setInterval(load,60000);
+let last="";
+function load(){fetch(API+"?api=getAll&_="+Date.now()).then(r=>r.json()).then(d=>{if(!d||!d.ok)return;const j=JSON.stringify(d.r);DATE=dates();
+  if(j!==last){last=j;render(d.r);build()}
+  $("upd").textContent="✓ التقرير محدَّث تلقائيًا من المنصة — آخر تحديث "+new Date().toLocaleTimeString("ar-SA-u-nu-latn",{hour:"2-digit",minute:"2-digit"})})
+ .catch(()=>{$("upd").textContent="تعذّر الاتصال بسجل المنصة، أعيدي المحاولة"})}
+DATE=dates();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build();load();setInterval(load,60000)});
 </script>
 </body></html>
