@@ -808,10 +808,12 @@ function testAverages(R){return TESTS.map((_,i)=>{const a=R.filter(r=>r.test==i)
 function barsHTML(vals,cls,labelFn){return `<div class="bars">${vals.map((v,i)=>`<div class="bar"><span>${labelFn(i)}</span><div class="track"><div class="fill ${cls||""}" data-w="${v}"></div></div><span>${ar(Math.round(v))}%</span></div>`).join("")}</div>`}
 function animateBars(root){requestAnimationFrame(()=>root.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"))}
 function renderStats(){
-  const R=Store.all("results"),L=Store.all("logins");
-  const students=new Set(R.map(r=>r.name+"|"+r.cls));
+  const RA=Store.all("results"),L=Store.all("logins");
+  const R=RA.filter(r=>r.test>=0),MAN=RA.filter(r=>r.test<0);
+  const students=new Set(RA.map(r=>r.name));
   const avg=R.length?R.reduce((s,r)=>s+pctOf(r),0)/R.length:0;
-  const certs=R.filter(passed).length;
+  const certs=R.filter(passed).length+MAN.length;
+  const holders={};R.filter(passed).forEach(r=>{(holders[r.name]=holders[r.name]||new Set()).add("اختبار "+ar(r.test+1))});MAN.forEach(r=>{holders[r.name]=holders[r.name]||new Set()});
   let h=`<div class="kpis">
     <div class="kpi"><b>${ar(students.size)}</b><span>طالبة أدّت اختبارًا</span></div>
     <div class="kpi"><b>${ar(R.length)}</b><span>محاولة اختبار</span></div>
@@ -822,12 +824,14 @@ function renderStats(){
   </div>
   <div class="panel"><h3 class="display" style="margin:0 0 10px">متوسط الأداء في كل اختبار</h3>${R.length?barsHTML(testAverages(R),"",i=>"اختبار "+ar(i+1)):'<div class="empty">لم تُؤدَّ أي اختبارات بعد</div>'}</div>`;
   if(user.role==="student"){
-    const mine=R.filter(r=>r.name===user.name&&r.cls===user.cls).reverse();
+    const mine=R.filter(r=>r.name===user.name&&r.cls===user.cls).reverse();const myCert=MAN.some(r=>r.name===user.name);
     h+=`<div class="panel"><h3 class="display" style="margin:0 0 6px">نتائجي</h3>${mine.length?`<div class="tbl"><table><tr><th>الاختبار</th><th>الدرجة</th><th>التاريخ</th></tr>${mine.map(r=>`<tr><td>${ar(r.test+1)} · ${esc(TESTS[r.test].title)}</td><td>${ar(r.score)}/${ar(r.total||20)}</td><td>${fmtDate(r.t)}</td></tr>`).join("")}</table></div>`:'<div class="empty">ابدئي أول اختبار من الصفحة الرئيسية</div>'}</div>`;
   }
   if(user.role==="teacher"){
     const per={};R.forEach(r=>{const k=r.name+"|"+r.cls;(per[k]=per[k]||{name:r.name,cls:r.cls,best:{},n:0}).n++;per[k].best[r.test]=Math.max(per[k].best[r.test]??0,Math.round(pctOf(r)))});
     const rows=Object.values(per).sort((a,b)=>Object.keys(b.best).length-Object.keys(a.best).length);
+    const hn=Object.keys(holders);
+    h+=`<div class="panel"><h3 class="display" style="margin:0 0 6px">🏅 الطالبات الحاصلات على شهادة الإنجاز (${ar(hn.length)})</h3>${hn.length?`<div class="tbl"><table><tr><th>#</th><th>الطالبة</th><th>الشهادة</th></tr>${hn.map((n,i)=>`<tr><td>${ar(i+1)}</td><td>${esc(n)}</td><td>${holders[n].size?[...holders[n]].join("، "):"شهادة إنجاز"}</td></tr>`).join("")}</table></div>`:'<div class="empty">لا توجد شهادات بعد</div>'}</div>`;
     h+=`<div class="panel"><h3 class="display" style="margin:0 0 6px">متابعة أداء الطالبات بشكل تفصيلي</h3>
     <input class="inp" id="tSearch" placeholder="ابحثي باسم الطالبة" style="margin-bottom:8px">
     ${rows.length?`<div class="tbl"><table id="tTable"><tr><th>الطالبة</th><th>الفصل</th>${TESTS.map((_,i)=>`<th>${ar(i+1)}</th>`).join("")}<th>المحاولات</th></tr>${rows.map(s=>`<tr data-n="${esc(s.name)}"><td>${esc(s.name)}</td><td>${ar(s.cls)}</td>${TESTS.map((_,i)=>`<td style="color:${s.best[i]==null?"var(--muted)":s.best[i]>=60?"var(--green)":"var(--red)"};font-weight:800">${s.best[i]==null?"–":ar(s.best[i])+"%"}</td>`).join("")}<td>${ar(s.n)}</td></tr>`).join("")}</table></div><p style="color:var(--muted);font-size:.82rem;margin:8px 0 0">تُعرض أعلى نسبة حققتها كل طالبة في كل اختبار.</p>`:'<div class="empty">ستظهر هنا نتائج الطالبات فور أدائهن الاختبارات</div>'}</div>
@@ -841,7 +845,7 @@ const mr=$("#mailRep");if(mr)mr.onclick=()=>{if(!HAS_GAS){toast("الإرسال 
 
 /* ===================== قياس الأثر ===================== */
 function renderImpact(){
-  const R=Store.all("results");const first=[],last=[];const fT=TESTS.map(()=>[]),lT=TESTS.map(()=>[]);
+  const R=Store.all("results").filter(r=>r.test>=0);const first=[],last=[];const fT=TESTS.map(()=>[]),lT=TESTS.map(()=>[]);
   const g={};R.forEach(r=>{const k=r.name+"|"+r.cls+"|"+r.test;(g[k]=g[k]||[]).push(r)});
   Object.values(g).forEach(a=>{if(a.length<2)return;a.sort((x,y)=>x.t-y.t);const f=pctOf(a[0]),l=pctOf(a[a.length-1]);first.push(f);last.push(l);fT[a[0].test].push(f);lT[a[0].test].push(l)});
   const m=x=>x.length?x.reduce((s,v)=>s+v,0)/x.length:0;
