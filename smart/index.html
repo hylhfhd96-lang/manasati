@@ -817,7 +817,7 @@ function renderStats(){
   let h=`<div class="kpis">
     <div class="kpi"><b>${ar(students.size)}</b><span>طالبة أدّت اختبارًا</span></div>
     <div class="kpi"><b>${ar(R.length)}</b><span>محاولة اختبار</span></div>
-    <div class="kpi"><b>${ar(Math.round(avg))}%</b><span>متوسط الدرجات</span></div>
+    <div class="kpi"><b>${R.length?ar(Math.round(avg))+"%":"—"}</b><span>متوسط الدرجات</span></div>
     <div class="kpi"><b>${ar(certs)}</b><span>شهادة إنجاز</span></div>
     <div class="kpi"><b>${ar(L.filter(x=>x.role==="student").length)}</b><span>عدد دخول الطالبات</span></div>
     <div class="kpi"><b>${ar(L.filter(x=>x.role==="visitor").length)}</b><span>عدد الزوار</span></div>
@@ -831,7 +831,7 @@ function renderStats(){
     const per={};R.forEach(r=>{const k=r.name+"|"+r.cls;(per[k]=per[k]||{name:r.name,cls:r.cls,best:{},n:0}).n++;per[k].best[r.test]=Math.max(per[k].best[r.test]??0,Math.round(pctOf(r)))});
     const rows=Object.values(per).sort((a,b)=>Object.keys(b.best).length-Object.keys(a.best).length);
     const hn=Object.keys(holders);
-    h+=`<div class="panel"><h3 class="display" style="margin:0 0 6px">🏅 الطالبات الحاصلات على شهادة الإنجاز (${ar(hn.length)})</h3>${hn.length?`<div class="tbl"><table><tr><th>#</th><th>الطالبة</th><th>الشهادة</th></tr>${hn.map((n,i)=>`<tr><td>${ar(i+1)}</td><td>${esc(n)}</td><td>${holders[n].size?[...holders[n]].join("، "):"شهادة إنجاز"}</td></tr>`).join("")}</table></div>`:'<div class="empty">لا توجد شهادات بعد</div>'}</div>`;
+    h+=`<div class="panel"><h3 class="display" style="margin:0 0 6px">🏅 الطالبات الحاصلات على شهادة الإنجاز (${ar(hn.length)})</h3>${hn.length?`<div class="tbl"><table style="min-width:0"><tr><th>#</th><th>الطالبة</th><th>الشهادة</th></tr>${hn.map((n,i)=>`<tr><td>${ar(i+1)}</td><td>${esc(n)}</td><td>${holders[n].size?[...holders[n]].join("، "):"شهادة إنجاز"}</td></tr>`).join("")}</table></div>`:'<div class="empty">لا توجد شهادات بعد</div>'}</div>`;
     h+=`<div class="panel"><h3 class="display" style="margin:0 0 6px">متابعة أداء الطالبات بشكل تفصيلي</h3>
     <input class="inp" id="tSearch" placeholder="ابحثي باسم الطالبة" style="margin-bottom:8px">
     ${rows.length?`<div class="tbl"><table id="tTable"><tr><th>الطالبة</th><th>الفصل</th>${TESTS.map((_,i)=>`<th>${ar(i+1)}</th>`).join("")}<th>المحاولات</th></tr>${rows.map(s=>`<tr data-n="${esc(s.name)}"><td>${esc(s.name)}</td><td>${ar(s.cls)}</td>${TESTS.map((_,i)=>`<td style="color:${s.best[i]==null?"var(--muted)":s.best[i]>=60?"var(--green)":"var(--red)"};font-weight:800">${s.best[i]==null?"–":ar(s.best[i])+"%"}</td>`).join("")}<td>${ar(s.n)}</td></tr>`).join("")}</table></div><p style="color:var(--muted);font-size:.82rem;margin:8px 0 0">تُعرض أعلى نسبة حققتها كل طالبة في كل اختبار.</p>`:'<div class="empty">ستظهر هنا نتائج الطالبات فور أدائهن الاختبارات</div>'}</div>
