@@ -212,7 +212,7 @@ figcaption{font-size:9.5pt;color:var(--muted);font-weight:700;margin-top:1.5mm}
   <div id="perTest"></div>
   <h2 data-toc="قياس الأثر" style="--c:var(--purple)">قياس الأثر</h2>
   <div id="impact"></div>
-  <h2 data-toc="دخول الطالبات" style="--c:var(--blue)">دخول الطالبات والزيارات</h2>
+  <h2 data-toc="أسماء الطالبات اللاتي دخلن المنصة" style="--c:var(--blue)">أسماء الطالبات اللاتي دخلن المنصة</h2>
   <div class="kpis" id="visitK"></div>
   <div id="stuList" style="margin-top:3mm"></div>
   <h2 data-toc="آراء أولياء الأمور" style="--c:var(--pink)">آراء أولياء الأمور وتقييمهم للمنصة</h2>
@@ -272,7 +272,7 @@ figcaption{font-size:9.5pt;color:var(--muted);font-weight:700;margin-top:1.5mm}
 <script>
 const API="https://script.google.com/macros/s/AKfycby6pBJe5v3fM967OFDex4Oe2aT75yS-F0fNhMzlLs-EevQDq52dn9ZpMawR2ES3lMbi/exec";
 const TESTS=["الأعداد ومجموعاتها","القوى والعمليات على الأعداد","النسبة والتناسب والنسبة المئوية","المتتابعات والدوال الخطية","الدوال التربيعية","العبارات الجبرية وتحليلها","المعادلات الخطية والتربيعية","أنظمة المعادلات والمتباينات","الأشكال الهندسية والمثلثات","الإحداثيات والتحويلات والقياس","الإحصاء والاحتمالات"];
-const EXCLUDE=[];
+const EXCLUDE=["haila fahd","هيله فهد","هيلة فهد"];
 const isTest=n=>{n=String(n||"").trim().toLowerCase();return !n||EXCLUDE.includes(n)||/تجرب|تجريب|test/.test(n)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct=r=>Math.round(r.score/(r.total||10)*100);
@@ -348,10 +348,11 @@ function render(d){
  $("comms").innerHTML=C.length?`<p style="margin-bottom:2mm"><b>عدد التعليقات:</b> ${C.length}</p><table class="list"><tr><th>م</th><th>الاسم</th><th>الصفة</th><th>التعليق</th><th>التاريخ</th></tr>${C.slice().reverse().map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c.name)}</td><td>${RL[c.role]||""}</td><td style="text-align:right">${esc(c.text)}</td><td>${fd(c.t)}</td></tr>`).join("")}</table>`:'<div class="empty">ستظهر هنا تعليقات الطالبات والزوار تلقائيًا.</div>';
  const SL=L.filter(l=>l.role==="student"),TL=L.filter(l=>l.role==="teacher");
  const per={};SL.forEach(l=>{const k=l.name;per[k]=per[k]||{name:l.name,cls:l.cls,n:0,last:0};per[k].n++;if(l.t>per[k].last){per[k].last=l.t;if(l.cls)per[k].cls=l.cls}});
- const sk=[["مرة دخول للطالبات",SL.length,"--blue"],["طالبة سجّلت دخولها",Object.keys(per).length,"--pink"],["زيارة لأولياء الأمور والزوار",visitors,"--green"]];
+ R.forEach(r=>{if(!per[r.name])per[r.name]={name:r.name,cls:r.cls,n:0,last:r.t};if(r.t>per[r.name].last)per[r.name].last=r.t;per[r.name].cert=per[r.name].cert||r.test<0||pct(r)>=60});
+ const sk=[["طالبة دخلت المنصة",Object.keys(per).length,"--blue"],["حاصلة على شهادة الإنجاز",Object.values(per).filter(x=>x.cert).length,"--pink"],["زيارة لأولياء الأمور والزوار",visitors,"--green"]];
  $("visitK").innerHTML=sk.map(x=>`<div class="kpi" style="--c:var(${x[2]})"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
  const pl=Object.values(per).sort((a,b)=>b.last-a.last);
- $("stuList").innerHTML=pl.length?`<table class="list"><tr><th>م</th><th>اسم الطالبة</th><th>الفصل</th><th>مرات الدخول</th><th>آخر دخول</th></tr>${pl.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td dir="ltr">${esc(x.cls||"—")}</td><td>${x.n}</td><td>${fd(x.last)}</td></tr>`).join("")}</table><p class="note">دخول المعلمة للمتابعة: ${TL.length} مرة.</p>`:'<div class="empty">ستظهر هنا أسماء الطالبات اللاتي سجّلن دخولهن تلقائيًا.</div>';
+ $("stuList").innerHTML=pl.length?`<table class="list"><tr><th>م</th><th>اسم الطالبة</th><th>الفصل</th><th>الإنجاز</th><th>آخر نشاط</th></tr>${pl.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td dir="ltr">${esc(x.cls||"—")}</td><td>${x.cert?"🏅 شهادة إنجاز":"تدريب"}</td><td>${fd(x.last)}</td></tr>`).join("")}</table><p class="note">دخول المعلمة للمتابعة: ${TL.length} مرة.</p>`:'<div class="empty">ستظهر هنا أسماء الطالبات اللاتي سجّلن دخولهن تلقائيًا.</div>';
 }
 let last="";
 function load(){fetch(API+"?api=getAll&_="+Date.now()).then(r=>r.json()).then(d=>{if(!d||!d.ok)return;const j=JSON.stringify(d.r);DATE=dates();
