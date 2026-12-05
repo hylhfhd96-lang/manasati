@@ -205,15 +205,20 @@ figcaption{font-size:9.5pt;color:var(--muted);font-weight:700;margin-top:1.5mm}
 
   <h2 data-toc="النتائج حتى تاريخ التقرير" data-break style="--c:var(--green)">النتائج حتى تاريخ التقرير</h2>
   <div class="kpis" id="kpis"><div class="kpi" style="--c:var(--muted)"><b>…</b><span>جارٍ التحميل</span></div></div>
-  <p class="note">الأرقام تُقرأ مباشرة من سجل بيانات المنصة، وتُستبعد محاولات التجربة والإعداد.</p>
+  <p class="note">الأرقام تُقرأ مباشرة من سجل بيانات المنصة وتتحدث تلقائيًا.</p>
   <h2 data-toc="الطالبات الحاصلات على شهادة الإنجاز" style="--c:var(--orange)">🏅 الطالبات الحاصلات على شهادة الإنجاز</h2>
   <div id="certs"></div>
   <h2 data-toc="أداء الطالبات في كل اختبار" style="--c:var(--blue)">أداء الطالبات في كل اختبار</h2>
   <div id="perTest"></div>
   <h2 data-toc="قياس الأثر" style="--c:var(--purple)">قياس الأثر</h2>
   <div id="impact"></div>
-  <h2 data-toc="آراء أولياء الأمور والتعليقات" style="--c:var(--pink)">آراء أولياء الأمور وتعليقات المنصة</h2>
+  <h2 data-toc="دخول الطالبات" style="--c:var(--blue)">دخول الطالبات والزيارات</h2>
+  <div class="kpis" id="visitK"></div>
+  <div id="stuList" style="margin-top:3mm"></div>
+  <h2 data-toc="آراء أولياء الأمور" style="--c:var(--pink)">آراء أولياء الأمور وتقييمهم للمنصة</h2>
   <div id="voices"></div>
+  <h2 data-toc="تعليقات المنصة" style="--c:var(--green)">تعليقات الطالبات والزوار</h2>
+  <div id="comms"></div>
 
   <h2 data-toc="نموذج من شهادات الطالبات" data-break style="--c:var(--pink)">نموذج من شهادات الطالبات</h2>
   <img src="cert.jpg" style="width:100%;aspect-ratio:1536/1024;display:block;border-radius:4mm;border:1px solid var(--line)" alt="">
@@ -253,7 +258,7 @@ figcaption{font-size:9.5pt;color:var(--muted);font-weight:700;margin-top:1.5mm}
 <script>
 const API="https://script.google.com/macros/s/AKfycby6pBJe5v3fM967OFDex4Oe2aT75yS-F0fNhMzlLs-EevQDq52dn9ZpMawR2ES3lMbi/exec";
 const TESTS=["الأعداد ومجموعاتها","القوى والعمليات على الأعداد","النسبة والتناسب والنسبة المئوية","المتتابعات والدوال الخطية","الدوال التربيعية","العبارات الجبرية وتحليلها","المعادلات الخطية والتربيعية","أنظمة المعادلات والمتباينات","الأشكال الهندسية والمثلثات","الإحداثيات والتحويلات والقياس","الإحصاء والاحتمالات"];
-const EXCLUDE=["haila fahd","هيله فهد","هيلة فهد"];
+const EXCLUDE=[];
 const isTest=n=>{n=String(n||"").trim().toLowerCase();return !n||EXCLUDE.includes(n)||/تجرب|تجريب|test/.test(n)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct=r=>Math.round(r.score/(r.total||10)*100);
@@ -324,7 +329,15 @@ function render(d){
   $("impact").innerHTML=`<table class="list"><tr><th>متوسط المحاولة الأولى</th><th>متوسط المحاولة الأخيرة</th><th>مقدار التحسن</th><th>طالبات تحسّن أداؤهن</th></tr><tr><td>${f}%</td><td>${l}%</td><td dir="ltr">${l-f>0?"+":""}${l-f}%</td><td>${imp} من ${pairs.length}</td></tr></table>`}
  else $("impact").innerHTML='<div class="empty">يُحسب الأثر تلقائيًا عندما تعيد الطالبة الاختبار نفسه، بمقارنة محاولتها الأولى بالأخيرة.</div>';
  const oa=O.length?(O.reduce((s,o)=>s+o.stars,0)/O.length).toFixed(1):null;
- $("voices").innerHTML=(O.length||C.length)?(oa?`<p style="margin-bottom:2mm"><b>متوسط تقييم المنصة:</b> ${oa} من 5 ⭐ (${O.length} تقييم)</p>`:"")+O.slice(-6).reverse().map(o=>`<div class="q"><b>${esc(o.name)}</b> ${"★".repeat(o.stars)}: ${esc(o.text)}</div>`).join("")+C.slice(-6).reverse().map(c=>`<div class="q" style="--c:var(--blue)"><b>${esc(c.name)}:</b> ${esc(c.text)}</div>`).join(""):'<div class="empty">ستظهر هنا آراء أولياء الأمور وتعليقات الطالبات تلقائيًا.</div>';
+ const RL={student:"طالبة",teacher:"معلمة",visitor:"زائر"},fd=t=>new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn",{day:"numeric",month:"short",year:"numeric"}).format(new Date(t));
+ $("voices").innerHTML=O.length?`<p style="margin-bottom:2mm"><b>متوسط تقييم المنصة:</b> ${oa} من 5 ⭐ — عدد الآراء: ${O.length}</p><table class="list"><tr><th>م</th><th>الاسم</th><th>التقييم</th><th>الرأي</th><th>التاريخ</th></tr>${O.slice().reverse().map((o,i)=>`<tr><td>${i+1}</td><td>${esc(o.name)}</td><td style="color:#D99A2B">${"★".repeat(o.stars)}</td><td style="text-align:right">${esc(o.text)}</td><td>${fd(o.t)}</td></tr>`).join("")}</table>`:'<div class="empty">ستظهر هنا آراء أولياء الأمور تلقائيًا.</div>';
+ $("comms").innerHTML=C.length?`<p style="margin-bottom:2mm"><b>عدد التعليقات:</b> ${C.length}</p><table class="list"><tr><th>م</th><th>الاسم</th><th>الصفة</th><th>التعليق</th><th>التاريخ</th></tr>${C.slice().reverse().map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c.name)}</td><td>${RL[c.role]||""}</td><td style="text-align:right">${esc(c.text)}</td><td>${fd(c.t)}</td></tr>`).join("")}</table>`:'<div class="empty">ستظهر هنا تعليقات الطالبات والزوار تلقائيًا.</div>';
+ const SL=L.filter(l=>l.role==="student"),TL=L.filter(l=>l.role==="teacher");
+ const per={};SL.forEach(l=>{const k=l.name;per[k]=per[k]||{name:l.name,cls:l.cls,n:0,last:0};per[k].n++;if(l.t>per[k].last){per[k].last=l.t;if(l.cls)per[k].cls=l.cls}});
+ const sk=[["مرة دخول للطالبات",SL.length,"--blue"],["طالبة سجّلت دخولها",Object.keys(per).length,"--pink"],["زيارة لأولياء الأمور والزوار",visitors,"--green"]];
+ $("visitK").innerHTML=sk.map(x=>`<div class="kpi" style="--c:var(${x[2]})"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
+ const pl=Object.values(per).sort((a,b)=>b.last-a.last);
+ $("stuList").innerHTML=pl.length?`<table class="list"><tr><th>م</th><th>اسم الطالبة</th><th>الفصل</th><th>مرات الدخول</th><th>آخر دخول</th></tr>${pl.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td dir="ltr">${esc(x.cls||"—")}</td><td>${x.n}</td><td>${fd(x.last)}</td></tr>`).join("")}</table><p class="note">دخول المعلمة للمتابعة: ${TL.length} مرة.</p>`:'<div class="empty">ستظهر هنا أسماء الطالبات اللاتي سجّلن دخولهن تلقائيًا.</div>';
 }
 let last="";
 function load(){fetch(API+"?api=getAll&_="+Date.now()).then(r=>r.json()).then(d=>{if(!d||!d.ok)return;const j=JSON.stringify(d.r);DATE=dates();
