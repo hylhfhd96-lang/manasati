@@ -62,6 +62,7 @@ figcaption{font-size:9.5pt;color:var(--muted);font-weight:700;margin-top:1.5mm}
 .tl div::before{content:"";position:absolute;right:-6.3mm;top:1.6mm;width:3.4mm;height:3.4mm;border-radius:50%;background:var(--c);border:.8mm solid #fff;box-shadow:0 0 0 .3mm var(--c)}
 .tl b{color:var(--c)}
 .note{font-size:9.6pt;color:var(--muted);margin-top:2mm;line-height:1.6}
+.chart{border:1px solid var(--line);border-radius:4mm;padding:3mm 3.5mm;background:#fff}.chart h4{margin:0 0 2mm;font-size:11pt;font-weight:800}.chart svg{width:100%;height:auto;display:block}.chart .lg{display:flex;gap:4mm;justify-content:center;font-size:9.5pt;font-weight:700;margin-top:1mm}.chart .lg i{display:inline-block;width:3mm;height:3mm;border-radius:1mm;margin-left:1mm;vertical-align:middle}
 .empty{color:var(--muted);font-size:10.5pt;background:var(--sky);border-radius:3mm;padding:3mm;text-align:center}
 .q{background:var(--sky);border-right:1.2mm solid var(--c,var(--pink));border-radius:2.5mm;padding:2mm 3mm;margin-bottom:2mm;font-size:10.3pt;line-height:1.7}
 .q b{font-weight:800}
@@ -208,6 +209,11 @@ figcaption{font-size:9.5pt;color:var(--muted);font-weight:700;margin-top:1.5mm}
   <p class="note">الأرقام تُقرأ مباشرة من سجل بيانات المنصة وتتحدث تلقائيًا.</p>
   <h2 data-toc="الطالبات الحاصلات على شهادة الإنجاز" style="--c:var(--orange)">🏅 الطالبات الحاصلات على شهادة الإنجاز</h2>
   <div id="certs"></div>
+  <h2 data-toc="الرسوم البيانية للنتائج" data-break style="--c:var(--purple)">📊 الرسوم البيانية للنتائج</h2>
+  <div class="grid2"><div class="chart" id="chDonut"></div><div class="chart" id="chClass"></div></div>
+  <div class="chart" id="chTests" style="margin-top:3.5mm"></div>
+  <div class="chart" id="chDays" style="margin-top:3.5mm"></div>
+  <div class="chart" id="chStars" style="margin-top:3.5mm"></div>
   <h2 data-toc="أداء الطالبات في كل اختبار" style="--c:var(--blue)">أداء الطالبات في كل اختبار</h2>
   <div id="perTest"></div>
   <h2 data-toc="قياس الأثر" style="--c:var(--purple)">قياس الأثر</h2>
@@ -256,7 +262,7 @@ figcaption{font-size:9.5pt;color:var(--muted);font-weight:700;margin-top:1.5mm}
   <h2 data-toc="شواهد من المنصة" data-break style="--c:var(--blue)">شواهد من المنصة</h2>
   <div class="shots">
     <figure><img src="s_login.jpg" alt=""><figcaption>الصفحة الرئيسية وأدوار الدخول</figcaption></figure>
-    <figure><img src="s_home.jpg" alt=""><figcaption>محتوى المنصة والاختبارات الـ 11</figcaption></figure>
+    <figure><img src="s_stats.jpg" alt=""><figcaption>لوحة إحصائيات المعلمة بالبيانات الفعلية</figcaption></figure>
     <figure><img src="s_certs.png" style="object-fit:contain;background:#F3F7FF" alt=""><figcaption>قائمة الحاصلات على الشهادة</figcaption></figure>
   </div>
   <figure style="margin-top:5mm"><img src="game.jpg" style="width:100%;aspect-ratio:1400/490;border-radius:4mm;border:1px solid var(--line)" alt=""><figcaption>لعبة تحدي الأشكال الرياضية: لكل سؤال شكل هندسي مختلف</figcaption></figure>
@@ -343,6 +349,36 @@ function build(){
  document.querySelectorAll(".rDate").forEach(e=>e.textContent=DATE);
 }
 
+
+function bars(title,labels,vals,color,suffix,max,WW){
+ if(!vals.length||!vals.some(v=>v>0))return `<h4>${title}</h4><div class="empty">ستظهر البيانات هنا تلقائيًا</div>`;
+ const W=WW||600,H=WW?215:230,pb=46,pt=22,n=vals.length,bw=Math.min(54,(W-20)/n*0.62),gap=(W-20)/n,M=max||Math.max(...vals);
+ let g=`<line x1="10" y1="${H-pb}" x2="${W-10}" y2="${H-pb}" stroke="#CFE2EA"/>`;
+ vals.forEach((v,i)=>{const x=W-10-gap*(i+.5),h=M?(H-pb-pt)*v/M:0,y=H-pb-h;
+  g+=`<rect x="${x-bw/2}" y="${y}" width="${bw}" height="${h}" rx="5" fill="${Array.isArray(color)?color[i%color.length]:color}"/>`+
+  `<text x="${x}" y="${y-6}" text-anchor="middle" font-size="15" font-weight="800" fill="#0E3A52">${v}${suffix||""}</text>`+
+  `<text x="${x}" y="${H-pb+17}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4F6F80">${labels[i]}</text>`});
+ return `<h4>${title}</h4><svg viewBox="0 0 ${W} ${H}" font-family="T,sans-serif">${g}</svg>`}
+function donut(title,parts){
+ const T=parts.reduce((s,p)=>s+p[1],0);if(!T)return `<h4>${title}</h4><div class="empty">ستظهر البيانات هنا تلقائيًا</div>`;
+ let a=-Math.PI/2,g="";const R=70,r=44,cx=100,cy=95;
+ parts.forEach(([l,v,c])=>{if(!v)return;const b=a+2*Math.PI*v/T,lg=(b-a)>Math.PI?1:0,p=(t,R)=>[cx+R*Math.cos(t),cy+R*Math.sin(t)];
+  const [x1,y1]=p(a,R),[x2,y2]=p(b-1e-4,R),[x3,y3]=p(b-1e-4,r),[x4,y4]=p(a,r);
+  g+=`<path d="M${x1} ${y1}A${R} ${R} 0 ${lg} 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 ${lg} 0 ${x4} ${y4}Z" fill="${c}"/>`;a=b});
+ g+=`<text x="${cx}" y="${cy+2}" text-anchor="middle" font-size="26" font-weight="800" fill="#0E3A52">${Math.round(parts[0][1]/T*100)}%</text><text x="${cx}" y="${cy+20}" text-anchor="middle" font-size="11" fill="#4F6F80">${parts[0][0]}</text>`;
+ return `<h4>${title}</h4><svg viewBox="0 0 200 190" font-family="T,sans-serif" style="max-height:48mm">${g}</svg><div class="lg">${parts.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]}: ${p[1]}</span>`).join("")}</div>`}
+function charts(L,R,O,per){
+ const P=Object.values(per),cert=P.filter(x=>x.cert).length;
+ document.querySelector("#src #chDonut").innerHTML=donut("الطالبات الحاصلات على الشهادة",[["حاصلة على شهادة",cert,"#D99A2B"],["في مرحلة التدريب",P.length-cert,"#2B9CC4"]]);
+ const cl={};P.forEach(x=>{const c=x.cls||"غير محدد";cl[c]=(cl[c]||0)+1});const ck=Object.keys(cl).sort();
+ document.querySelector("#src #chClass").innerHTML=bars("عدد الطالبات في كل فصل",ck,ck.map(k=>cl[k]),["#1C7CA6","#2A9D96","#1F5E7C","#2B9CC4"],"",0,300);
+ const sc=R.filter(r=>r.test>=0),ti=TESTS.map((t,i)=>i).filter(i=>sc.some(r=>r.test===i));
+ document.querySelector("#src #chTests").innerHTML=bars("متوسط درجات الطالبات في كل اختبار (%)",ti.map(i=>"اختبار "+(i+1)),ti.map(i=>{const a=sc.filter(r=>r.test===i);return Math.round(a.reduce((s,r)=>s+pct(r),0)/a.length)}),ti.map(i=>{const a=sc.filter(r=>r.test===i);return a.reduce((s,r)=>s+pct(r),0)/a.length>=60?"#2A9D96":"#E5484D"}),"%",100);
+ const day=t=>new Date(t).toLocaleDateString("en-CA",{timeZone:"Asia/Riyadh"}),dd={};
+ [...L.filter(l=>l.role==="student"),...sc].forEach(x=>{const d=day(x.t);dd[d]=(dd[d]||0)+1});const dk=Object.keys(dd).sort().slice(-10);
+ document.querySelector("#src #chDays").innerHTML=bars("نشاط الطالبات حسب اليوم (دخول + محاولات اختبار)",dk.map(d=>new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn",{day:"numeric",month:"short"}).format(new Date(d))),dk.map(d=>dd[d]),"#1C7CA6");
+ const st=[5,4,3,2,1];document.querySelector("#src #chStars").innerHTML=bars("تقييم أولياء الأمور للمنصة (عدد التقييمات لكل درجة)",st.map(n=>"★".repeat(n)),st.map(n=>O.filter(o=>o.stars===n).length),"#D99A2B");
+}
 function render(d){
  const $=id=>document.querySelector("#src #"+id);
  const L=d.logins.filter(x=>!isTest(x.name)),R=d.results.filter(x=>!isTest(x.name)),C=d.comments.filter(x=>!isTest(x.name)),O=d.opinions.filter(x=>!isTest(x.name));
@@ -374,6 +410,7 @@ function render(d){
  $("visitK").innerHTML=sk.map(x=>`<div class="kpi" style="--c:var(${x[2]})"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
  const pl=Object.values(per).sort((a,b)=>b.last-a.last);
  $("stuList").innerHTML=pl.length?`<table class="list"><tr><th>م</th><th>اسم الطالبة</th><th>الفصل</th><th>الإنجاز</th><th>آخر نشاط</th></tr>${pl.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td dir="ltr">${esc(x.cls||"—")}</td><td>${x.cert?"🏅 شهادة إنجاز":"تدريب"}</td><td>${fd(x.last)}</td></tr>`).join("")}</table><p class="note">دخول المعلمة للمتابعة: ${TL.length} مرة.</p>`:'<div class="empty">ستظهر هنا أسماء الطالبات اللاتي سجّلن دخولهن تلقائيًا.</div>';
+ charts(L,R,O,per);
 }
 let last="";
 function load(){fetch(API+"?api=getAll&_="+Date.now()).then(r=>r.json()).then(d=>{if(!d||!d.ok)return;const j=JSON.stringify(d.r);DATE=dates();
