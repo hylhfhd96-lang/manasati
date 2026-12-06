@@ -237,7 +237,15 @@ figcaption{font-size:9.5pt;color:var(--muted);font-weight:700;margin-top:1.5mm}
   <tr><td>2</td><td>منصتي الذكية: 6 نشاط جديد</td><td>4 ديسمبر – 3:59 م</td><td>إشعار ساعي</td></tr>
   <tr><td>3</td><td>تقرير منصتي الذكية - 2026-12-04</td><td>4 ديسمبر – 8:35 م</td><td>تقرير يومي شامل</td></tr>
   <tr><td>4</td><td>منصتي الذكية: 1 نشاط جديد</td><td>5 ديسمبر – 1:58 م</td><td>إشعار ساعي</td></tr>
-  <tr><td>5</td><td>تقرير منصتي الذكية - 2026-12-05</td><td>5 ديسمبر – 8:35 م</td><td>تقرير يومي شامل</td></tr></table>
+  <tr><td>5</td><td>تقرير منصتي الذكية - 2026-12-05</td><td>5 ديسمبر – 8:35 م</td><td>تقرير يومي شامل</td></tr>
+  <tr><td>6</td><td>منصتي الذكية: 2 نشاط جديد</td><td>6 ديسمبر – 10:58 ص</td><td>إشعار ساعي</td></tr>
+  <tr><td>7</td><td>منصتي الذكية: 3 نشاط جديد</td><td>6 ديسمبر – 1:58 م</td><td>إشعار ساعي</td></tr>
+  <tr><td>8</td><td>منصتي الذكية: 18 نشاط جديد</td><td>6 ديسمبر – 2:58 م</td><td>إشعار ساعي</td></tr>
+  <tr><td>9</td><td>منصتي الذكية: 9 نشاط جديد</td><td>6 ديسمبر – 3:58 م</td><td>إشعار ساعي</td></tr>
+  <tr><td>10</td><td>منصتي الذكية: 7 نشاط جديد</td><td>6 ديسمبر – 4:58 م</td><td>إشعار ساعي</td></tr>
+  <tr><td>11</td><td>منصتي الذكية: 4 نشاط جديد</td><td>6 ديسمبر – 5:58 م</td><td>إشعار ساعي</td></tr>
+  <tr><td>12</td><td>منصتي الذكية: 12 نشاط جديد</td><td>6 ديسمبر – 6:58 م</td><td>إشعار ساعي</td></tr></table>
+  <figure style="margin-top:4mm"><img src="m_h18.png" style="width:72%;aspect-ratio:1524/1622;border-radius:3mm" alt=""><figcaption>إشعار يوم الأحد: دخول الطالبات ونتائجهن وآراء أولياء الأمور (18 نشاطًا في ساعة)</figcaption></figure>
   <figure style="margin-top:4mm"><img src="m_daily.png" style="width:100%;aspect-ratio:1804/1278;border-radius:3mm" alt=""><figcaption>التقرير اليومي الشامل كما وصل إلى البريد</figcaption></figure>
   <figure style="margin-top:4mm"><img src="m_h6.png" style="width:78%;aspect-ratio:1284/664;border-radius:3mm" alt=""><figcaption>إشعار النشاط الجديد: دخول المعلمة وشهادات الطالبات</figcaption></figure>
   <div class="grid2" style="margin-top:4mm;align-items:start">
@@ -276,6 +284,7 @@ const TESTS=["الأعداد ومجموعاتها","القوى والعمليا�
 const EXCLUDE=["haila fahd","هيله فهد","هيلة فهد"];
 const isTest=n=>{n=String(n||"").trim().toLowerCase();return !n||EXCLUDE.includes(n)||/تجرب|تجريب|test/.test(n)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=n=>String(n||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim().toLowerCase();
 const pct=r=>Math.round(r.score/(r.total||10)*100);
 const $=id=>document.getElementById(id);
 const ORN='<svg class="orn tl"><use href="#orn"/></svg><svg class="orn tr"><use href="#orn"/></svg><svg class="orn bl"><use href="#orn"/></svg><svg class="orn br"><use href="#orn"/></svg>';
@@ -313,8 +322,18 @@ function build(){
   if(el.hasAttribute("data-break")&&body.children.length){page=contentPage();body=page.querySelector(".body")}
   body.appendChild(el);
   let ok=fits();
-  if(ok&&el.tagName==="H2"&&kids[i+1]){body.appendChild(kids[i+1].cloneNode(true));ok=fits();body.lastChild.remove()}
+  const hasT=e=>e&&e.querySelector&&e.querySelector("table.list")&&e.querySelector("table.list").rows.length>3;
+  if(ok&&el.tagName==="H2"&&kids[i+1]){const nx=kids[i+1].cloneNode(true);body.appendChild(nx);ok=fits();if(!ok&&hasT(nx)){const tb=nx.querySelector("table.list");while(tb.rows.length>3)tb.deleteRow(-1);ok=fits()}body.lastChild.remove()}
+  if(!ok&&hasT(el)){const tb=el.querySelector("table.list");const keep=tb.cloneNode(true);while(tb.rows.length>3)tb.deleteRow(-1);const small=fits();tb.replaceWith(keep);if(small)ok=true}
   if(!ok&&body.children.length>1){el.remove();page=contentPage();body=page.querySelector(".body");body.appendChild(el)}
+  let cur=el,guard=0;
+  while(!fits()&&cur.querySelector&&cur.querySelector("table.list")&&guard++<30){
+   const tb=cur.querySelector("table.list");if(tb.rows.length<3)break;
+   const nt=tb.cloneNode(false);nt.appendChild(tb.rows[0].cloneNode(true));
+   while(!fits()&&tb.rows.length>2){nt.insertBefore(tb.rows[tb.rows.length-1],nt.rows[1]||null)}
+   const box=document.createElement("div");box.appendChild(nt);
+   page=contentPage();body=page.querySelector(".body");body.appendChild(box);cur=box;
+  }
  }
  // ترقيم الصفحات والفهرس
  const pages=[...document.querySelectorAll("#book .page")];
@@ -328,11 +347,12 @@ function render(d){
  const $=id=>document.querySelector("#src #"+id);
  const L=d.logins.filter(x=>!isTest(x.name)),R=d.results.filter(x=>!isTest(x.name)),C=d.comments.filter(x=>!isTest(x.name)),O=d.opinions.filter(x=>!isTest(x.name));
  const scored=R.filter(r=>r.test>=0),manual=R.filter(r=>r.test<0);
- const holders={};scored.filter(r=>pct(r)>=60).forEach(r=>{(holders[r.name]=holders[r.name]||new Set()).add(r.test+1)});manual.forEach(r=>{holders[r.name]=holders[r.name]||new Set()});
+ const H={};scored.filter(r=>pct(r)>=60).forEach(r=>{const k=norm(r.name);H[k]=H[k]||{name:r.name,t:new Set()};H[k].t.add(r.test+1)});manual.forEach(r=>{const k=norm(r.name);H[k]=H[k]||{name:r.name,t:new Set()}});
+ const holders={};Object.values(H).forEach(x=>holders[x.name]=x.t);
  const hn=Object.keys(holders);
- const students=new Set([...R.map(r=>r.name),...L.filter(l=>l.role==="student").map(l=>l.name)]);
+ const students=new Set([...R.map(r=>norm(r.name)),...L.filter(l=>l.role==="student").map(l=>norm(l.name))]);
  const visitors=L.filter(l=>l.role==="visitor").length;
- const certCount=scored.filter(r=>pct(r)>=60).length+manual.length;
+ const certCount=scored.filter(r=>pct(r)>=60).length+manual.filter(m=>!scored.some(r=>pct(r)>=60&&norm(r.name)===norm(m.name))).length;
  const avg=scored.length?Math.round(scored.reduce((s,r)=>s+pct(r),0)/scored.length):null;
  const k=[["شهادات إنجاز",certCount,"--orange"],["طالبة حاصلة على الشهادة",hn.length,"--pink"],["طالبة مستفيدة من المنصة",students.size,"--blue"],["محاولة اختبار",scored.length,"--green"],["متوسط الدرجات",avg==null?"—":avg+"%","--purple"],["زيارة لأولياء الأمور والزوار",visitors,"--navy"]];
  $("kpis").innerHTML=k.map(x=>`<div class="kpi" style="--c:var(${x[2]})"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
@@ -348,8 +368,8 @@ function render(d){
  $("voices").innerHTML=O.length?`<p style="margin-bottom:2mm"><b>متوسط تقييم المنصة:</b> ${oa} من 5 ⭐ — عدد الآراء: ${O.length}</p><table class="list"><tr><th>م</th><th>الاسم</th><th>التقييم</th><th>الرأي</th><th>التاريخ</th></tr>${O.slice().reverse().map((o,i)=>`<tr><td>${i+1}</td><td>${esc(o.name)}</td><td style="color:#D99A2B">${"★".repeat(o.stars)}</td><td style="text-align:right">${esc(o.text)}</td><td>${fd(o.t)}</td></tr>`).join("")}</table>`:'<div class="empty">ستظهر هنا آراء أولياء الأمور تلقائيًا.</div>';
  $("comms").innerHTML=C.length?`<p style="margin-bottom:2mm"><b>عدد التعليقات:</b> ${C.length}</p><table class="list"><tr><th>م</th><th>الاسم</th><th>الصفة</th><th>التعليق</th><th>التاريخ</th></tr>${C.slice().reverse().map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c.name)}</td><td>${RL[c.role]||""}</td><td style="text-align:right">${esc(c.text)}</td><td>${fd(c.t)}</td></tr>`).join("")}</table>`:'<div class="empty">ستظهر هنا تعليقات الطالبات والزوار تلقائيًا.</div>';
  const SL=L.filter(l=>l.role==="student"),TL=L.filter(l=>l.role==="teacher");
- const per={};SL.forEach(l=>{const k=l.name;per[k]=per[k]||{name:l.name,cls:l.cls,n:0,last:0};per[k].n++;if(l.t>per[k].last){per[k].last=l.t;if(l.cls)per[k].cls=l.cls}});
- R.forEach(r=>{if(!per[r.name])per[r.name]={name:r.name,cls:r.cls,n:0,last:r.t};if(r.t>per[r.name].last)per[r.name].last=r.t;per[r.name].cert=per[r.name].cert||r.test<0||pct(r)>=60});
+ const per={};SL.forEach(l=>{const k=norm(l.name);per[k]=per[k]||{name:l.name,cls:l.cls,n:0,last:0};per[k].n++;if(l.t>per[k].last){per[k].last=l.t;if(l.cls)per[k].cls=l.cls}});
+ R.forEach(r=>{const k=norm(r.name);if(!per[k])per[k]={name:r.name,cls:r.cls,n:0,last:r.t};if(r.t>per[k].last)per[k].last=r.t;if(!per[k].cls&&r.cls)per[k].cls=r.cls;per[k].cert=per[k].cert||r.test<0||pct(r)>=60});
  const sk=[["طالبة دخلت المنصة",Object.keys(per).length,"--blue"],["حاصلة على شهادة الإنجاز",Object.values(per).filter(x=>x.cert).length,"--pink"],["زيارة لأولياء الأمور والزوار",visitors,"--green"]];
  $("visitK").innerHTML=sk.map(x=>`<div class="kpi" style="--c:var(${x[2]})"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
  const pl=Object.values(per).sort((a,b)=>b.last-a.last);
