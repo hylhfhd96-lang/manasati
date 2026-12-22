@@ -206,6 +206,7 @@ figcaption{font-size:9.5pt;color:var(--muted);font-weight:700;margin-top:1.5mm}
 
   <h2 data-toc="النتائج حتى تاريخ التقرير" data-break style="--c:var(--green)">النتائج حتى تاريخ التقرير</h2>
   <div class="kpis" id="kpis"><div class="kpi" style="--c:var(--muted)"><b>…</b><span>جارٍ التحميل</span></div></div>
+  <div class="box" id="lastAct" style="margin:3mm 0 1mm;font-size:11.5pt;text-align:center"></div>
   <p class="note">الأرقام تُقرأ مباشرة من سجل بيانات المنصة وتتحدث تلقائيًا.</p>
   <h2 data-toc="الطالبات الحاصلات على شهادة الإنجاز" style="--c:var(--orange)">🏅 الطالبات الحاصلات على شهادة الإنجاز</h2>
   <div id="certs"></div>
@@ -295,7 +296,7 @@ const pct=r=>Math.round(r.score/(r.total||10)*100);
 const $=id=>document.getElementById(id);
 const ORN='<svg class="orn tl"><use href="#orn"/></svg><svg class="orn tr"><use href="#orn"/></svg><svg class="orn bl"><use href="#orn"/></svg><svg class="orn br"><use href="#orn"/></svg>';
 const COLORS=["--blue","--pink","--green","--orange","--purple","--navy"];
-let DATE="";
+let DATE="",LAST="";
 function dates(){const d=new Date();let h="";try{h=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){}
  const g=new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn",{day:"numeric",month:"long",year:"numeric"}).format(d);return (h?h+" — ":"")+g+"م"}
 
@@ -310,7 +311,7 @@ function build(){
   <div class="kicker">المتوسطة 84 • قسم الرياضيات</div><h1>تقرير <span>منجز</span></h1>
   <img class="hero" src="title.png" alt="منصتي الذكية"><div class="slogan">منصة تفاعلية لتعزيز مهارات مادة الرياضيات وفق معايير نافس<br><span class="ribbon">الصف الثالث المتوسط • 1448هـ</span></div>
   <div class="cinfo"><div><b>إعداد المعلمة</b>مريم عثمان الصعب</div><div><b>مديرة المدرسة</b>سماح الحربي</div><div><b>التنفيذ</b>قسم الرياضيات</div><div><b>المدرسة</b>المتوسطة 84</div></div>
-  <div class="date">${DATE}</div></div>`);
+  <div class="date">${DATE}${LAST?`<br><span style="color:#0E3A52">🕒 آخر نشاط للطالبات: ${LAST}</span>`:""}</div></div>`);
  // الشكر والتقدير
  const t=contentPage();t.querySelector(".body").innerHTML=`<div class="thanks"><div class="big">شكر <span>و</span>تقدير</div><div class="verse">﴿ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ﴾</div>
   <p>الحمد لله الذي بنعمته تتم الصالحات، والصلاة والسلام على معلم البشرية الأول. يسرّنا أن نتقدم بخالص الشكر وعظيم الامتنان لكل من أسهم في نجاح مبادرة «منصتي الذكية»؛ فإلى قيادة المدرسة الداعمة التي آمنت بالفكرة وهيأت لها أسباب النجاح، وإلى زميلات قسم الرياضيات على تعاونهن الصادق، وإلى طالباتنا المتميزات اللاتي أقبلن على التعلم بشغف وحققن الإنجاز، وإلى أولياء الأمور الكرام على متابعتهم وتشجيعهم. سائلين الله أن يجعل هذا العمل خالصًا لوجهه، نافعًا لبناتنا، ورافدًا لتحقيق مستهدفات رؤية المملكة 2030.</p>
@@ -380,6 +381,10 @@ function charts(L,R,O,per){
  const st=[5,4,3,2,1];document.querySelector("#src #chStars").innerHTML=bars("تقييم أولياء الأمور للمنصة (عدد التقييمات لكل درجة)",st.map(n=>"★".repeat(n)),st.map(n=>O.filter(o=>o.stars===n).length),"#D99A2B");
 }
 function render(d){
+ {const all=[...d.logins,...d.results,...d.comments,...d.opinions].filter(x=>!isTest(x.name)).map(x=>x.t).filter(Boolean);
+  if(all.length){const t=new Date(Math.max(...all));let h="";try{h=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"long",year:"numeric"}).format(t)+" — "}catch(e){}
+   LAST=new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn",{weekday:"long"}).format(t)+" "+h+new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn",{day:"numeric",month:"long",year:"numeric"}).format(t)+"م، الساعة "+new Intl.DateTimeFormat("ar-SA-u-nu-latn",{hour:"numeric",minute:"2-digit",timeZone:"Asia/Riyadh"}).format(t);
+   const n=document.querySelector("#src #lastAct");if(n)n.innerHTML="🕒 <b>آخر نشاط للطالبات في المنصة:</b> "+LAST}}
  const $=id=>document.querySelector("#src #"+id);
  const L=d.logins.filter(x=>!isTest(x.name)),R=d.results.filter(x=>!isTest(x.name)),C=d.comments.filter(x=>!isTest(x.name)),O=d.opinions.filter(x=>!isTest(x.name));
  const scored=R.filter(r=>r.test>=0),manual=R.filter(r=>r.test<0);
